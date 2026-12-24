@@ -17,9 +17,10 @@ with tempfile.TemporaryDirectory() as tmp:
     (base/'index.html').write_text(f'<title>{marker}</title><video controls src="clip.mp4"></video>')
     opt=webdriver.FirefoxOptions(); opt.add_argument('-headless')
     with webdriver.Firefox(options=opt) as d:
-        print(d.install_addon(str(ROOT/'VideoMenu.xpi'),temporary=True))
+        package=ROOT/'VideoMenu-1.0.1.xpi'
+        print(d.install_addon(str(package),temporary=True))
         d.uninstall_addon('video-menu@asrock.local')
-        with zipfile.ZipFile('VideoMenu.xpi') as src,zipfile.ZipFile(base/'test.xpi','w') as dst:
+        with zipfile.ZipFile(package) as src,zipfile.ZipFile(base/'test.xpi','w') as dst:
             for file in src.namelist():
                 code=src.read(file)
                 if file=='background.js':

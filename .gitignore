@@ -11,3 +11,6 @@ python.path
 
 # Vendored yt-dlp: upstream test key trips GitHub push protection; the extractor is excluded
 lib/yt_dlp/extractor/shahid.py
+
+# Versioned extension packages
+VideoMenu*.xpi

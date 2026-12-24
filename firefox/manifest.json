@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Скачать видео",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Отправляет выбранное видео локальному загрузчику Windows.",
   "browser_specific_settings": {"gecko": {
     "id": "video-menu@asrock.local", "strict_min_version": "140.0",
