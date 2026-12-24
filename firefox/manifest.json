@@ -1,0 +1,15 @@
+{
+  "manifest_version": 2,
+  "name": "Скачать видео",
+  "version": "1.0.0",
+  "description": "Отправляет выбранное видео локальному загрузчику Windows.",
+  "browser_specific_settings": {"gecko": {
+    "id": "video-menu@asrock.local", "strict_min_version": "140.0",
+    "data_collection_permissions": {"required": ["none"]}
+  }},
+  "permissions": ["menus", "nativeMessaging", "webRequest", "notifications", "http://*/*", "https://*/*"],
+  "icons": {"48": "video.svg", "96": "video.svg"},
+  "background": {"scripts": ["background.js"]},
+  "content_scripts": [{"matches": ["http://*/*", "https://*/*"], "all_frames": true, "js": ["target.js"], "run_at": "document_start"}],
+  "browser_action": {"default_title": "Скачать видео", "default_icon": "video.svg"}
+}
